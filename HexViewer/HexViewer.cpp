@@ -1,8 +1,9 @@
-
-// HexViewer.cpp : ¶¨ÒåÓ¦ÓÃ³ÌĞòµÄÀàĞĞÎª¡£
+ï»¿
+// HexViewer.cpp: å®šç¾©æ‡‰ç”¨ç¨‹å¼çš„é¡åˆ¥è¡¨ç¾æ–¹å¼ã€‚
 //
 
-#include "stdafx.h"
+#include "pch.h"
+#include "framework.h"
 #include "afxwinappex.h"
 #include "afxdialogex.h"
 #include "HexViewer.h"
@@ -20,60 +21,61 @@
 
 BEGIN_MESSAGE_MAP(CHexViewerApp, CWinAppEx)
 	ON_COMMAND(ID_APP_ABOUT, &CHexViewerApp::OnAppAbout)
-	// »ùÓÚÎÄ¼şµÄ±ê×¼ÎÄµµÃüÁî
+	// ä¾æ“šæ–‡ä»¶å‘½ä»¤çš„æ¨™æº–æª”æ¡ˆ
 	ON_COMMAND(ID_FILE_NEW, &CWinAppEx::OnFileNew)
 	ON_COMMAND(ID_FILE_OPEN, &CWinAppEx::OnFileOpen)
-	// ±ê×¼´òÓ¡ÉèÖÃÃüÁî
+	// æ¨™æº–åˆ—å°è¨­å®šå‘½ä»¤
 	ON_COMMAND(ID_FILE_PRINT_SETUP, &CWinAppEx::OnFilePrintSetup)
 END_MESSAGE_MAP()
 
 
-// CHexViewerApp ¹¹Ôì
+// CHexViewerApp å»ºæ§‹
 
-CHexViewerApp::CHexViewerApp()
+CHexViewerApp::CHexViewerApp() noexcept
 {
 	m_bHiColorIcons = TRUE;
 
-	// Ö§³ÖÖØĞÂÆô¶¯¹ÜÀíÆ÷
+
+	// æ”¯æ´é‡æ–°å•Ÿå‹•ç®¡ç†å“¡
 	m_dwRestartManagerSupportFlags = AFX_RESTART_MANAGER_SUPPORT_ALL_ASPECTS;
 #ifdef _MANAGED
-	// Èç¹ûÓ¦ÓÃ³ÌĞòÊÇÀûÓÃ¹«¹²ÓïÑÔÔËĞĞÊ±Ö§³Ö(/clr)¹¹½¨µÄ£¬Ôò: 
-	//     1) ±ØĞëÓĞ´Ë¸½¼ÓÉèÖÃ£¬¡°ÖØĞÂÆô¶¯¹ÜÀíÆ÷¡±Ö§³Ö²ÅÄÜÕı³£¹¤×÷¡£
-	//     2) ÔÚÄúµÄÏîÄ¿ÖĞ£¬Äú±ØĞë°´ÕÕÉú³ÉË³ĞòÏò System.Windows.Forms Ìí¼ÓÒıÓÃ¡£
+	// å¦‚æœæ‡‰ç”¨ç¨‹å¼æ˜¯ä½¿ç”¨ Common Language Runtime æ”¯æ´ (/clr) å»ºç½®çš„: 
+	//     1) è¦ä½¿é‡æ–°å•Ÿå‹•ç®¡ç†å“¡æ”¯æ´æ­£å¸¸é‹ä½œéœ€è¦é€™å€‹é¡å¤–è¨­å®šã€‚
+	//     2) åœ¨å°ˆæ¡ˆä¸­å¿…é ˆå°‡åƒè€ƒåŠ å…¥è‡³ System.Windows.Forms æ‰èƒ½é€²è¡Œå»ºç½®ã€‚
 	System::Windows::Forms::Application::SetUnhandledExceptionMode(System::Windows::Forms::UnhandledExceptionMode::ThrowException);
 #endif
 
-	// TODO:  ½«ÒÔÏÂÓ¦ÓÃ³ÌĞò ID ×Ö·û´®Ìæ»»ÎªÎ¨Ò»µÄ ID ×Ö·û´®£»½¨ÒéµÄ×Ö·û´®¸ñÊ½
-	//Îª CompanyName.ProductName.SubProduct.VersionInformation
+	// TODO: ä»¥å”¯ä¸€çš„ ID å­—ä¸²å–ä»£ä¸‹é¢çš„æ‡‰ç”¨ç¨‹å¼ ID å­—ä¸²; å»ºè­°çš„
+	// å­—ä¸²æ ¼å¼ç‚º CompanyName.ProductName.SubProduct.VersionInformation
 	SetAppID(_T("HexViewer.AppID.NoVersion"));
 
-	// TODO:  ÔÚ´Ë´¦Ìí¼Ó¹¹Ôì´úÂë£¬
-	// ½«ËùÓĞÖØÒªµÄ³õÊ¼»¯·ÅÖÃÔÚ InitInstance ÖĞ
+	// TODO:  åœ¨æ­¤åŠ å…¥å»ºæ§‹ç¨‹å¼ç¢¼ï¼Œ
+	// å°‡æ‰€æœ‰é‡è¦çš„åˆå§‹è¨­å®šåŠ å…¥ InitInstance ä¸­
 }
 
-// Î¨Ò»µÄÒ»¸ö CHexViewerApp ¶ÔÏó
+// å”¯ä¸€ä¸€å€‹ CHexViewerApp ç‰©ä»¶
 
 CHexViewerApp theApp;
 
 
-// CHexViewerApp ³õÊ¼»¯
+// CHexViewerApp åˆå§‹åŒ–
 
 BOOL CHexViewerApp::InitInstance()
 {
-	// Èç¹ûÒ»¸öÔËĞĞÔÚ Windows XP ÉÏµÄÓ¦ÓÃ³ÌĞòÇåµ¥Ö¸¶¨Òª
-	// Ê¹ÓÃ ComCtl32.dll °æ±¾ 6 »ò¸ü¸ß°æ±¾À´ÆôÓÃ¿ÉÊÓ»¯·½Ê½£¬
-	//ÔòĞèÒª InitCommonControlsEx()¡£  ·ñÔò£¬½«ÎŞ·¨´´½¨´°¿Ú¡£
+	// å‡å¦‚æ‡‰ç”¨ç¨‹å¼è³‡è¨Šæ¸…å–®æŒ‡å®šä½¿ç”¨ ComCtl32.dll 6 (å«) ä»¥å¾Œç‰ˆæœ¬ï¼Œ
+	// ä¾†å•Ÿå‹•è¦–è¦ºåŒ–æ¨£å¼ï¼Œåœ¨ Windows XP ä¸Šï¼Œå‰‡éœ€è¦ InitCommonControls()ã€‚
+	// å¦å‰‡ä»»ä½•è¦–çª—çš„å»ºç«‹éƒ½å°‡å¤±æ•—ã€‚
 	INITCOMMONCONTROLSEX InitCtrls;
 	InitCtrls.dwSize = sizeof(InitCtrls);
-	// ½«ËüÉèÖÃÎª°üÀ¨ËùÓĞÒªÔÚÓ¦ÓÃ³ÌĞòÖĞÊ¹ÓÃµÄ
-	// ¹«¹²¿Ø¼şÀà¡£
+	// è¨­å®šè¦åŒ…å«æ‰€æœ‰æ‚¨æƒ³è¦ç”¨æ–¼æ‡‰ç”¨ç¨‹å¼ä¸­çš„
+	// é€šç”¨æ§åˆ¶é …é¡åˆ¥ã€‚
 	InitCtrls.dwICC = ICC_WIN95_CLASSES;
 	InitCommonControlsEx(&InitCtrls);
 
 	CWinAppEx::InitInstance();
 
 
-	// ³õÊ¼»¯ OLE ¿â
+	// åˆå§‹åŒ– OLE ç¨‹å¼åº«
 	if (!AfxOleInit())
 	{
 		AfxMessageBox(IDP_OLE_INIT_FAILED);
@@ -84,18 +86,18 @@ BOOL CHexViewerApp::InitInstance()
 
 	EnableTaskbarInteraction(FALSE);
 
-	// Ê¹ÓÃ RichEdit ¿Ø¼şĞèÒª  AfxInitRichEdit2()	
+	// éœ€è¦æœ‰ AfxInitRichEdit2() æ‰èƒ½ä½¿ç”¨ RichEdit æ§åˆ¶é …
 	// AfxInitRichEdit2();
 
-	// ±ê×¼³õÊ¼»¯
-	// Èç¹ûÎ´Ê¹ÓÃÕâĞ©¹¦ÄÜ²¢Ï£Íû¼õĞ¡
-	// ×îÖÕ¿ÉÖ´ĞĞÎÄ¼şµÄ´óĞ¡£¬ÔòÓ¦ÒÆ³ıÏÂÁĞ
-	// ²»ĞèÒªµÄÌØ¶¨³õÊ¼»¯Àı³Ì
-	// ¸ü¸ÄÓÃÓÚ´æ´¢ÉèÖÃµÄ×¢²á±íÏî
-	// TODO:  Ó¦ÊÊµ±ĞŞ¸Ä¸Ã×Ö·û´®£¬
-	// ÀıÈçĞŞ¸ÄÎª¹«Ë¾»ò×éÖ¯Ãû
-	SetRegistryKey(_T("Ó¦ÓÃ³ÌĞòÏòµ¼Éú³ÉµÄ±¾µØÓ¦ÓÃ³ÌĞò"));
-	LoadStdProfileSettings(4);  // ¼ÓÔØ±ê×¼ INI ÎÄ¼şÑ¡Ïî(°üÀ¨ MRU)
+	// æ¨™æº–åˆå§‹è¨­å®š
+	// å¦‚æœæ‚¨ä¸ä½¿ç”¨é€™äº›åŠŸèƒ½ä¸¦ä¸”æƒ³æ¸›å°‘
+	// æœ€å¾Œå®Œæˆçš„å¯åŸ·è¡Œæª”å¤§å°ï¼Œæ‚¨å¯ä»¥
+	// å¾ä¸‹åˆ—ç¨‹å¼ç¢¼ç§»é™¤ä¸éœ€è¦çš„åˆå§‹åŒ–å¸¸å¼ï¼Œ
+	// è®Šæ›´å„²å­˜è¨­å®šå€¼çš„ç™»éŒ„æ©Ÿç¢¼
+	// TODO: æ‚¨æ‡‰è©²é©åº¦ä¿®æ”¹æ­¤å­—ä¸²
+	// (ä¾‹å¦‚ï¼Œå…¬å¸åç¨±æˆ–çµ„ç¹”åç¨±)
+	SetRegistryKey(_T("æœ¬æ©Ÿ AppWizard æ‰€ç”¢ç”Ÿçš„æ‡‰ç”¨ç¨‹å¼"));
+	LoadStdProfileSettings(4);  // è¼‰å…¥æ¨™æº– INI æª”é¸é … (åŒ…å« MRU)
 
 
 	InitContextMenuManager();
@@ -108,31 +110,31 @@ BOOL CHexViewerApp::InitInstance()
 	theApp.GetTooltipManager()->SetTooltipParams(AFX_TOOLTIP_TYPE_ALL,
 		RUNTIME_CLASS(CMFCToolTipCtrl), &ttParams);
 
-	// ×¢²áÓ¦ÓÃ³ÌĞòµÄÎÄµµÄ£°å¡£  ÎÄµµÄ£°å
-	// ½«ÓÃ×÷ÎÄµµ¡¢¿ò¼Ü´°¿ÚºÍÊÓÍ¼Ö®¼äµÄÁ¬½Ó
+	// ç™»éŒ„æ‡‰ç”¨ç¨‹å¼çš„æ–‡ä»¶ç¯„æœ¬ã€‚æ–‡ä»¶ç¯„æœ¬è² è²¬åœ¨æ–‡ä»¶ã€
+	// æ¡†æ¶è¦–çª—èˆ‡æª¢è¦–é–“é€²è¡Œé€£æ¥
 	CSingleDocTemplate* pDocTemplate;
 	pDocTemplate = new CSingleDocTemplate(
 		IDR_MAINFRAME,
 		RUNTIME_CLASS(CHexViewerDoc),
-		RUNTIME_CLASS(CMainFrame),       // Ö÷ SDI ¿ò¼Ü´°¿Ú
+		RUNTIME_CLASS(CMainFrame),       // ä¸» SDI æ¡†æ¶è¦–çª—
 		RUNTIME_CLASS(CHexViewerView));
 	if (!pDocTemplate)
 		return FALSE;
 	AddDocTemplate(pDocTemplate);
 
 
-	// ·ÖÎö±ê×¼ shell ÃüÁî¡¢DDE¡¢´ò¿ªÎÄ¼ş²Ù×÷µÄÃüÁîĞĞ
+	// å‰–ææ¨™æº– Shell å‘½ä»¤ã€DDEã€æª”æ¡ˆé–‹å•ŸèˆŠæª”çš„å‘½ä»¤åˆ—
 	CCommandLineInfo cmdInfo;
 	ParseCommandLine(cmdInfo);
 
 
 
-	// µ÷¶ÈÔÚÃüÁîĞĞÖĞÖ¸¶¨µÄÃüÁî¡£  Èç¹û
-	// ÓÃ /RegServer¡¢/Register¡¢/Unregserver »ò /Unregister Æô¶¯Ó¦ÓÃ³ÌĞò£¬Ôò·µ»Ø FALSE¡£
+	// åœ¨å‘½ä»¤åˆ—ä¸­æŒ‡å®šçš„åˆ†æ´¾å‘½ä»¤ã€‚å¦‚æœå·²ä½¿ç”¨ 
+	// /RegServerã€/Registerã€/Unregserver æˆ– /Unregister å•Ÿå‹•æ‡‰ç”¨ç¨‹å¼ï¼Œå°‡å‚³å› FALSEã€‚
 	if (!ProcessShellCommand(cmdInfo))
 		return FALSE;
 
-	// Î¨Ò»µÄÒ»¸ö´°¿ÚÒÑ³õÊ¼»¯£¬Òò´ËÏÔÊ¾Ëü²¢¶ÔÆä½øĞĞ¸üĞÂ
+	// åƒ…åˆå§‹åŒ–ä¸€å€‹è¦–çª—ï¼Œæ‰€ä»¥é¡¯ç¤ºä¸¦æ›´æ–°è©²è¦–çª—
 	m_pMainWnd->ShowWindow(SW_SHOW);
 	m_pMainWnd->UpdateWindow();
 	return TRUE;
@@ -140,34 +142,36 @@ BOOL CHexViewerApp::InitInstance()
 
 int CHexViewerApp::ExitInstance()
 {
-	//TODO:  ´¦Àí¿ÉÄÜÒÑÌí¼ÓµÄ¸½¼Ó×ÊÔ´
+	// TODO: è™•ç†å…¶ä»–æ‚¨å·²ç¶“åŠ å…¥çš„è³‡æº
 	AfxOleTerm(FALSE);
 
 	return CWinAppEx::ExitInstance();
 }
 
-// CHexViewerApp ÏûÏ¢´¦Àí³ÌĞò
+// CHexViewerApp è¨Šæ¯è™•ç†å¸¸å¼
 
 
-// ÓÃÓÚÓ¦ÓÃ³ÌĞò¡°¹ØÓÚ¡±²Ëµ¥ÏîµÄ CAboutDlg ¶Ô»°¿ò
+// å° App About ä½¿ç”¨ CAboutDlg å°è©±æ–¹å¡Š
 
 class CAboutDlg : public CDialogEx
 {
 public:
-	CAboutDlg();
+	CAboutDlg() noexcept;
 
-	// ¶Ô»°¿òÊı¾İ
+// å°è©±æ–¹å¡Šè³‡æ–™
+#ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_ABOUTBOX };
+#endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æ´
 
-// ÊµÏÖ
+// ç¨‹å¼ç¢¼å¯¦ä½œ
 protected:
 	DECLARE_MESSAGE_MAP()
 };
 
-CAboutDlg::CAboutDlg() : CDialogEx(CAboutDlg::IDD)
+CAboutDlg::CAboutDlg() noexcept : CDialogEx(IDD_ABOUTBOX)
 {
 }
 
@@ -179,14 +183,14 @@ void CAboutDlg::DoDataExchange(CDataExchange* pDX)
 BEGIN_MESSAGE_MAP(CAboutDlg, CDialogEx)
 END_MESSAGE_MAP()
 
-// ÓÃÓÚÔËĞĞ¶Ô»°¿òµÄÓ¦ÓÃ³ÌĞòÃüÁî
+// åŸ·è¡Œå°è©±æ–¹å¡Šçš„æ‡‰ç”¨ç¨‹å¼å‘½ä»¤
 void CHexViewerApp::OnAppAbout()
 {
 	CAboutDlg aboutDlg;
 	aboutDlg.DoModal();
 }
 
-// CHexViewerApp ×Ô¶¨Òå¼ÓÔØ/±£´æ·½·¨
+// CHexViewerApp è‡ªè¨‚è¼‰å…¥/å„²å­˜æ–¹æ³•
 
 void CHexViewerApp::PreLoadState()
 {
@@ -205,7 +209,7 @@ void CHexViewerApp::SaveCustomState()
 {
 }
 
-// CHexViewerApp ÏûÏ¢´¦Àí³ÌĞò
+// CHexViewerApp è¨Šæ¯è™•ç†å¸¸å¼
 
 
 

@@ -1,8 +1,9 @@
-
-// MainFrm.cpp : CMainFrame ÀàµÄÊµÏÖ
+ï»¿
+// MainFrm.cpp: CMainFrame é¡žåˆ¥çš„å¯¦ä½œ
 //
 
-#include "stdafx.h"
+#include "pch.h"
+#include "framework.h"
 #include "HexViewer.h"
 
 #include "MainFrm.h"
@@ -25,17 +26,17 @@ END_MESSAGE_MAP()
 
 static UINT indicators[] =
 {
-	ID_SEPARATOR,           // ×´Ì¬ÐÐÖ¸Ê¾Æ÷
+	ID_SEPARATOR,           // ç‹€æ…‹åˆ—æŒ‡ç¤ºå™¨
 	ID_INDICATOR_CAPS,
 	ID_INDICATOR_NUM,
 	ID_INDICATOR_SCRL,
 };
 
-// CMainFrame ¹¹Ôì/Îö¹¹
+// CMainFrame å»ºæ§‹/è§£æ§‹
 
-CMainFrame::CMainFrame()
+CMainFrame::CMainFrame() noexcept
 {
-	// TODO:  ÔÚ´ËÌí¼Ó³ÉÔ±³õÊ¼»¯´úÂë
+	// TODO: åœ¨æ­¤åŠ å…¥æˆå“¡åˆå§‹åŒ–ç¨‹å¼ç¢¼
 	theApp.m_nAppLook = theApp.GetInt(_T("ApplicationLook"), ID_VIEW_APPLOOK_WINDOWS_7);
 }
 
@@ -52,20 +53,20 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 	if (!m_wndMenuBar.Create(this))
 	{
-		TRACE0("Î´ÄÜ´´½¨²Ëµ¥À¸\n");
-		return -1;      // Î´ÄÜ´´½¨
+		TRACE0("ç„¡æ³•å»ºç«‹åŠŸèƒ½è¡¨åˆ—\n");
+		return -1;      // ç„¡æ³•å»ºç«‹
 	}
 
 	m_wndMenuBar.SetPaneStyle(m_wndMenuBar.GetPaneStyle() | CBRS_SIZE_DYNAMIC | CBRS_TOOLTIPS | CBRS_FLYBY);
 
-	// ·ÀÖ¹²Ëµ¥À¸ÔÚ¼¤»îÊ±»ñµÃ½¹µã
+	// é˜²æ­¢åŠŸèƒ½è¡¨åˆ—åœ¨å•Ÿç”¨æ™‚å–å¾—ç„¦é»ž
 	CMFCPopupMenu::SetForceMenuFocus(FALSE);
 
 	if (!m_wndToolBar.CreateEx(this, TBSTYLE_FLAT, WS_CHILD | WS_VISIBLE | CBRS_TOP | CBRS_GRIPPER | CBRS_TOOLTIPS | CBRS_FLYBY | CBRS_SIZE_DYNAMIC) ||
 		!m_wndToolBar.LoadToolBar(theApp.m_bHiColorIcons ? IDR_MAINFRAME_256 : IDR_MAINFRAME))
 	{
-		TRACE0("Î´ÄÜ´´½¨¹¤¾ßÀ¸\n");
-		return -1;      // Î´ÄÜ´´½¨
+		TRACE0("ç„¡æ³•å»ºç«‹å·¥å…·åˆ—\n");
+		return -1;      // ç„¡æ³•å»ºç«‹
 	}
 
 	CString strToolBarName;
@@ -80,12 +81,12 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 	if (!m_wndStatusBar.Create(this))
 	{
-		TRACE0("Î´ÄÜ´´½¨×´Ì¬À¸\n");
-		return -1;      // Î´ÄÜ´´½¨
+		TRACE0("ç„¡æ³•å»ºç«‹ç‹€æ…‹åˆ—\n");
+		return -1;      // ç„¡æ³•å»ºç«‹
 	}
-	m_wndStatusBar.SetIndicators(indicators, sizeof(indicators) / sizeof(UINT));
+	m_wndStatusBar.SetIndicators(indicators, sizeof(indicators)/sizeof(UINT));
 
-	// TODO:  Èç¹ûÄú²»Ï£Íû¹¤¾ßÀ¸ºÍ²Ëµ¥À¸¿ÉÍ£¿¿£¬ÇëÉ¾³ýÕâÎåÐÐ
+	// TODO: å¦‚æžœä¸å¸Œæœ›å·¥å…·åˆ—å’ŒåŠŸèƒ½è¡¨åˆ—ç‚ºå¯åœé§ï¼Œè«‹åˆªé™¤é€™ 5 è¡Œ
 	m_wndMenuBar.EnableDocking(CBRS_ALIGN_ANY);
 	m_wndToolBar.EnableDocking(CBRS_ALIGN_ANY);
 	EnableDocking(CBRS_ALIGN_ANY);
@@ -93,17 +94,17 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	DockPane(&m_wndToolBar);
 
 
-	// ÆôÓÃ Visual Studio 2005 ÑùÊ½Í£¿¿´°¿ÚÐÐÎª
+	// å•Ÿç”¨ Visual Studio 2005 æ¨£å¼åœé§è¦–çª—è¡Œç‚º
 	CDockingManager::SetDockingMode(DT_SMART);
-	// ÆôÓÃ Visual Studio 2005 ÑùÊ½Í£¿¿´°¿Ú×Ô¶¯Òþ²ØÐÐÎª
+	// å•Ÿç”¨ Visual Studio 2005 æ¨£å¼åœé§è¦–çª—è‡ªå‹•éš±è—è¡Œç‚º
 	EnableAutoHidePanes(CBRS_ALIGN_ANY);
-	// »ùÓÚ³Ö¾ÃÖµÉèÖÃÊÓ¾õ¹ÜÀíÆ÷ºÍÑùÊ½
+	// åŸºäºŽæŒä¹…å€¼è®¾ç½®è§†è§‰ç®¡ç†å™¨å’Œæ ·å¼
 	OnApplicationLook(theApp.m_nAppLook);
 
-	// ÆôÓÃ¹¤¾ßÀ¸ºÍÍ£¿¿´°¿Ú²Ëµ¥Ìæ»»
+	// å•Ÿç”¨å·¥å…·åˆ—å’Œåœé§è¦–çª—åŠŸèƒ½è¡¨å–ä»£
 	EnablePaneMenu(TRUE, ID_VIEW_CUSTOMIZE, strCustomize, ID_VIEW_TOOLBAR);
 
-	// ÆôÓÃ¿ìËÙ(°´×¡ Alt ÍÏ¶¯)¹¤¾ßÀ¸×Ô¶¨Òå
+	// å•Ÿç”¨å¿«é€Ÿ (Alt+æ‹–æ›³) å·¥å…·åˆ—è‡ªè¨‚
 	CMFCToolBar::EnableQuickCustomization();
 
 	return 0;
@@ -111,16 +112,16 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 {
-	if (!CFrameWndEx::PreCreateWindow(cs))
+	if( !CFrameWndEx::PreCreateWindow(cs) )
 		return FALSE;
-	// TODO:  ÔÚ´Ë´¦Í¨¹ýÐÞ¸Ä
-	//  CREATESTRUCT cs À´ÐÞ¸Ä´°¿ÚÀà»òÑùÊ½
-	cs.dwExStyle |= WS_EX_ACCEPTFILES; //ÔÊÐíÍÏ×§
+	// TODO: åœ¨æ­¤ç¶“ç”±ä¿®æ”¹ CREATESTRUCT cs 
+	// é”åˆ°ä¿®æ”¹è¦–çª—é¡žåˆ¥æˆ–æ¨£å¼çš„ç›®çš„
+	cs.dwExStyle |= WS_EX_ACCEPTFILES; //å…è®¸æ‹–æ‹½
 
 	return TRUE;
 }
 
-// CMainFrame Õï¶Ï
+// CMainFrame è¨ºæ–·
 
 #ifdef _DEBUG
 void CMainFrame::AssertValid() const
@@ -135,17 +136,17 @@ void CMainFrame::Dump(CDumpContext& dc) const
 #endif //_DEBUG
 
 
-// CMainFrame ÏûÏ¢´¦Àí³ÌÐò
+// CMainFrame è¨Šæ¯è™•ç†å¸¸å¼
 
 void CMainFrame::OnViewCustomize()
 {
-	CMFCToolBarsCustomizeDialog* pDlgCust = new CMFCToolBarsCustomizeDialog(this, TRUE /* É¨Ãè²Ëµ¥*/);
+	CMFCToolBarsCustomizeDialog* pDlgCust = new CMFCToolBarsCustomizeDialog(this, TRUE /* æŽƒæåŠŸèƒ½è¡¨ */);
 	pDlgCust->Create();
 }
 
-LRESULT CMainFrame::OnToolbarCreateNew(WPARAM wp, LPARAM lp)
+LRESULT CMainFrame::OnToolbarCreateNew(WPARAM wp,LPARAM lp)
 {
-	LRESULT lres = CFrameWndEx::OnToolbarCreateNew(wp, lp);
+	LRESULT lres = CFrameWndEx::OnToolbarCreateNew(wp,lp);
 	if (lres == 0)
 	{
 		return 0;

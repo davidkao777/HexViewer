@@ -1,5 +1,5 @@
-
-// MainFrm.h : CMainFrame ÀàµÄ½Ó¿Ú
+ï»¿
+// MainFrm.h: CMainFrame é¡åˆ¥çš„ä»‹é¢
 //
 
 #pragma once
@@ -7,21 +7,21 @@
 class CMainFrame : public CFrameWndEx
 {
 	
-protected: // ½ö´ÓĞòÁĞ»¯´´½¨
-	CMainFrame();
+protected: // åƒ…å¾åºåˆ—åŒ–å»ºç«‹
+	CMainFrame() noexcept;
 	DECLARE_DYNCREATE(CMainFrame)
 
-// ÌØĞÔ
+// å±¬æ€§
 public:
 
-// ²Ù×÷
+// ä½œæ¥­
 public:
 
-// ÖØĞ´
+// è¦†å¯«
 public:
 	virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
 
-// ÊµÏÖ
+// ç¨‹å¼ç¢¼å¯¦ä½œ
 public:
 	virtual ~CMainFrame();
 #ifdef _DEBUG
@@ -29,12 +29,12 @@ public:
 	virtual void Dump(CDumpContext& dc) const;
 #endif
 
-protected:  // ¿Ø¼şÌõÇ¶Èë³ÉÔ±
+protected:  // æ§åˆ¶åˆ—å…§åµŒçš„æˆå“¡
 	CMFCMenuBar       m_wndMenuBar;
 	CMFCToolBar       m_wndToolBar;
 	CMFCStatusBar     m_wndStatusBar;
 
-// Éú³ÉµÄÏûÏ¢Ó³Éäº¯Êı
+// ç”¢ç”Ÿçš„è¨Šæ¯å°æ‡‰å‡½å¼
 protected:
 	afx_msg int OnCreate(LPCREATESTRUCT lpCreateStruct);
 	afx_msg void OnViewCustomize();

@@ -1,31 +1,31 @@
-
-// HexViewer.h : HexViewer Ó¦ÓÃ³ÌĞòµÄÖ÷Í·ÎÄ¼ş
+ï»¿
+// HexViewer.h: HexViewer æ‡‰ç”¨ç¨‹å¼çš„ä¸»è¦æ¨™é ­æª”
 //
 #pragma once
 
 #ifndef __AFXWIN_H__
-	#error "ÔÚ°üº¬´ËÎÄ¼şÖ®Ç°°üº¬¡°stdafx.h¡±ÒÔÉú³É PCH ÎÄ¼ş"
+	#error "å° PCH åœ¨åŒ…å«æ­¤æª”æ¡ˆå‰å…ˆåŒ…å« 'pch.h'"
 #endif
 
-#include "resource.h"       // Ö÷·ûºÅ
+#include "resource.h"       // ä¸»è¦ç¬¦è™Ÿ
 
 
 // CHexViewerApp:
-// ÓĞ¹Ø´ËÀàµÄÊµÏÖ£¬Çë²ÎÔÄ HexViewer.cpp
+// æŸ¥çœ‹ HexViewer.cpp ä»¥äº†è§£æ­¤é¡åˆ¥çš„å¯¦ä½œ
 //
 
 class CHexViewerApp : public CWinAppEx
 {
 public:
-	CHexViewerApp();
+	CHexViewerApp() noexcept;
 
 
-// ÖØĞ´
+// è¦†å¯«
 public:
 	virtual BOOL InitInstance();
 	virtual int ExitInstance();
 
-// ÊµÏÖ
+// ç¨‹å¼ç¢¼å¯¦ä½œ
 	UINT  m_nAppLook;
 	BOOL  m_bHiColorIcons;
 

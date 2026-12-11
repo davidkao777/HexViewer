@@ -1,34 +1,33 @@
-
-// HexViewerView.h : CHexViewerView ÀàµÄ½Ó¿Ú
+ï»¿
+// HexViewerView.h: CHexViewerView é¡åˆ¥çš„ä»‹é¢
 //
 
 #pragma once
-#include "afxwin.h"
 
 
 class CHexViewerView : public CView
 {
-protected: // ½ö´ÓĞòÁĞ»¯´´½¨
+protected: // åƒ…å¾åºåˆ—åŒ–å»ºç«‹
 	CHexViewerView();
 	DECLARE_DYNCREATE(CHexViewerView)
 
-	// ÌØĞÔ
+// å±¬æ€§
 public:
 	CHexViewerDoc* GetDocument() const;
 
-	// ²Ù×÷
+// ä½œæ¥­
 public:
 
-	// ÖØĞ´
+// è¦†å¯«
 public:
-	virtual void OnDraw(CDC* pDC);  // ÖØĞ´ÒÔ»æÖÆ¸ÃÊÓÍ¼
+	virtual void OnDraw(CDC* pDC);  // è¦†å¯«ä»¥æç¹ªæ­¤æª¢è¦–
 	virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
 protected:
 	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
 	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 
-	// ÊµÏÖ
+// ç¨‹å¼ç¢¼å¯¦ä½œ
 public:
 	virtual ~CHexViewerView();
 #ifdef _DEBUG
@@ -38,7 +37,7 @@ public:
 
 protected:
 
-	// Éú³ÉµÄÏûÏ¢Ó³Éäº¯Êı
+// ç”¢ç”Ÿçš„è¨Šæ¯å°æ‡‰å‡½å¼
 protected:
 	afx_msg void OnFilePrintPreview();
 	afx_msg void OnRButtonUp(UINT nFlags, CPoint point);
@@ -46,7 +45,7 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 public:
-	//ÊÓÍ¼´°¿ÚÏà¹Ø²ÎÊı
+	//è§†å›¾çª—å£ç›¸å…³å‚æ•°
 	int m_cxChar;
 	int m_cyChar;
 	int m_nHSPos;
@@ -54,7 +53,7 @@ public:
 	int m_nColSel;
 	int m_nLineSel;
 	CFont m_fontView;
-	//´òÓ¡Ïà¹Ø²ÎÊı
+	//æ‰“å°ç›¸å…³å‚æ•°
 	CFont m_fontPrinter;
 	int m_cxPrinter;
 	int m_cxWidth;
@@ -81,10 +80,8 @@ public:
 	afx_msg void OnCheckGoto();
 };
 
-#ifndef _DEBUG  // HexViewerView.cpp ÖĞµÄµ÷ÊÔ°æ±¾
+#ifndef _DEBUG  // å° HexViewerView.cpp ä¸­çš„ç‰ˆæœ¬é€²è¡ŒåµéŒ¯
 inline CHexViewerDoc* CHexViewerView::GetDocument() const
-{
-	return reinterpret_cast<CHexViewerDoc*>(m_pDocument);
-}
+   { return reinterpret_cast<CHexViewerDoc*>(m_pDocument); }
 #endif
 

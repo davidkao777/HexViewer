@@ -1,5 +1,5 @@
-
-// HexViewerDoc.h : CHexViewerDoc ÀàµÄ½Ó¿Ú
+ï»¿
+// HexViewerDoc.h: CHexViewerDoc é¡åˆ¥çš„ä»‹é¢
 //
 
 
@@ -8,17 +8,17 @@
 
 class CHexViewerDoc : public CDocument
 {
-protected: // ½ö´ÓĞòÁĞ»¯´´½¨
-	CHexViewerDoc();
+protected: // åƒ…å¾åºåˆ—åŒ–å»ºç«‹
+	CHexViewerDoc() noexcept;
 	DECLARE_DYNCREATE(CHexViewerDoc)
 
-	// ÌØĞÔ
+// å±¬æ€§
 public:
 
-	// ²Ù×÷
+// ä½œæ¥­
 public:
 
-	// ÖØĞ´
+// è¦†å¯«
 public:
 	virtual BOOL OnNewDocument();
 	virtual void Serialize(CArchive& ar);
@@ -27,7 +27,7 @@ public:
 	virtual void OnDrawThumbnail(CDC& dc, LPRECT lprcBounds);
 #endif // SHARED_HANDLERS
 
-	// ÊµÏÖ
+// ç¨‹å¼ç¢¼å¯¦ä½œ
 public:
 	virtual ~CHexViewerDoc();
 #ifdef _DEBUG
@@ -37,23 +37,23 @@ public:
 
 protected:
 
-	// Éú³ÉµÄÏûÏ¢Ó³Éäº¯Êı
+// ç”¢ç”Ÿçš„è¨Šæ¯å°æ‡‰å‡½å¼
 protected:
 	DECLARE_MESSAGE_MAP()
 
 #ifdef SHARED_HANDLERS
-	// ÓÃÓÚÎªËÑË÷´¦Àí³ÌĞòÉèÖÃËÑË÷ÄÚÈİµÄ Helper º¯Êı
+	// ç‚ºæœå°‹è™•ç†å¸¸å¼è¨­å®šæœå°‹å…§å®¹çš„ Helper å‡½å¼
 	void SetSearchContent(const CString& value);
 #endif // SHARED_HANDLERS
 public:
-	// ÎÄµµµÄ×ÜĞĞÊı
+	// æ–‡æ¡£çš„æ€»è¡Œæ•°
 	UINT m_uLines;
-	// µ±Ç°ÎÄ¼şµÄ´óĞ¡
+	// å½“å‰æ–‡ä»¶çš„å¤§å°
 	ULONGLONG m_ullFileLength;
-	// ÎÄ¼şÄÚÈİ
+	// æ–‡ä»¶å†…å®¹
 	BYTE* m_pFileData;
 	virtual void DeleteContents();
-	// »ñÈ¡ÌØ¶¨ĞĞµÄÄÚÈİ
+	// è·å–ç‰¹å®šè¡Œçš„å†…å®¹
 	void GetLineText(UINT uLine, CString & strText);
 	void CloseFile();
 	afx_msg void OnFileOpen();

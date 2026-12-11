@@ -1,10 +1,11 @@
-
-// HexViewerView.cpp : CHexViewerView ÀàµÄÊµÏÖ
+ï»¿
+// HexViewerView.cpp: CHexViewerView é¡žåˆ¥çš„å¯¦ä½œ
 //
 
-#include "stdafx.h"
-// SHARED_HANDLERS ¿ÉÒÔÔÚÊµÏÖÔ¤ÀÀ¡¢ËõÂÔÍ¼ºÍËÑË÷É¸Ñ¡Æ÷¾ä±úµÄ
-// ATL ÏîÄ¿ÖÐ½øÐÐ¶¨Òå£¬²¢ÔÊÐíÓë¸ÃÏîÄ¿¹²ÏíÎÄµµ´úÂë¡£
+#include "pch.h"
+#include "framework.h"
+// SHARED_HANDLERS å¯ä»¥å®šç¾©åœ¨å¯¦ä½œé è¦½ã€ç¸®åœ–å’Œæœå°‹ç¯©é¸æ¢ä»¶è™•ç†å¸¸å¼çš„
+// ATL å°ˆæ¡ˆä¸­ï¼Œä¸¦å…è¨±èˆ‡è©²å°ˆæ¡ˆå…±ç”¨æ–‡ä»¶ç¨‹å¼ç¢¼ã€‚
 #ifndef SHARED_HANDLERS
 #include "HexViewer.h"
 #endif
@@ -22,7 +23,7 @@
 IMPLEMENT_DYNCREATE(CHexViewerView, CView)
 
 BEGIN_MESSAGE_MAP(CHexViewerView, CView)
-	// ±ê×¼´òÓ¡ÃüÁî
+	// æ¨™æº–åˆ—å°å‘½ä»¤
 	ON_COMMAND(ID_FILE_PRINT, &CView::OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, &CView::OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CHexViewerView::OnFilePrintPreview)
@@ -40,7 +41,7 @@ BEGIN_MESSAGE_MAP(CHexViewerView, CView)
 	ON_COMMAND(ID_CHECK_GOTO, &CHexViewerView::OnCheckGoto)
 END_MESSAGE_MAP()
 
-// CHexViewerView ¹¹Ôì/Îö¹¹
+// CHexViewerView å»ºæ§‹/è§£æ§‹
 
 CHexViewerView::CHexViewerView()
 	: m_cxChar(0)
@@ -56,7 +57,7 @@ CHexViewerView::CHexViewerView()
 	, m_nLinesPerPage(0)
 	, m_nLinesPerScroll(0)
 {
-	// TODO:  ÔÚ´Ë´¦Ìí¼Ó¹¹Ôì´úÂë
+	// TODO: åœ¨æ­¤åŠ å…¥å»ºæ§‹ç¨‹å¼ç¢¼
 
 }
 
@@ -66,6 +67,8 @@ CHexViewerView::~CHexViewerView()
 
 BOOL CHexViewerView::PreCreateWindow(CREATESTRUCT& cs)
 {
+	// TODO: åœ¨æ­¤ç¶“ç”±ä¿®æ”¹ CREATESTRUCT cs 
+	// é”åˆ°ä¿®æ”¹è¦–çª—é¡žåˆ¥æˆ–æ¨£å¼çš„ç›®çš„
 	cs.style |= WS_HSCROLL | WS_VSCROLL;
 
 	return CView::PreCreateWindow(cs);
@@ -76,7 +79,7 @@ int CHexViewerView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	if (CView::OnCreate(lpCreateStruct) == -1)
 		return -1;
 
-	//´°¿Ú×ÖÌå³õÊ¼»¯
+	//çª—å£å­—ä½“åˆå§‹åŒ–
 	m_fontView.CreatePointFont(100, TEXT("Courier New"));
 
 	CClientDC dc(this);
@@ -107,8 +110,7 @@ void CHexViewerView::OnInitialUpdate()
 
 	ResetScroll();
 }
-
-// CHexViewerView »æÖÆ
+// CHexViewerView ç¹ªåœ–
 
 void CHexViewerView::OnDraw(CDC* pDC)
 {
@@ -117,27 +119,27 @@ void CHexViewerView::OnDraw(CDC* pDC)
 	if (!pDoc)
 		return;
 
-	//¸ù¾ÝÎÄ¼þÄÚÈÝÖ¸ÕëÅÐ¶Ïµ±Ç°ÊÇ·ñÒÑ³É¹¦´ò¿ªÎÄ¼þ
+	// TODO: åœ¨æ­¤åŠ å…¥åŽŸç”Ÿè³‡æ–™çš„æç¹ªç¨‹å¼ç¢¼
+	//æ ¹æ®æ–‡ä»¶å†…å®¹æŒ‡é’ˆåˆ¤æ–­å½“å‰æ˜¯å¦å·²æˆåŠŸæ‰“å¼€æ–‡ä»¶
 	if (!pDoc->m_pFileData) {
-		//Î´´ò¿ªÎÄ¼þ£¬ÏÔÊ¾ÌáÊ¾ÐÅÏ¢
+		//æœªæ‰“å¼€æ–‡ä»¶ï¼Œæ˜¾ç¤ºæç¤ºä¿¡æ¯
 		CRect rect;
 		GetClientRect(&rect);
 		CFont font;
-		font.CreatePointFont(200, TEXT("»ªÎÄÐÐ¿¬"));
+		font.CreatePointFont(200, TEXT("åŽæ–‡è¡Œæ¥·"));
 		CFont *pOldFont = pDC->SelectObject(&font);
 		COLORREF clrOld = pDC->SetTextColor(RGB(192, 192, 192));
-		pDC->DrawText(TEXT("Ë«»÷´°¿Ú»ò½«ÎÄ¼þÍÏ×§µ½´°¿ÚÒÔ´ò¿ªÎÄ¼þ"), rect, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+		pDC->DrawText(TEXT("åŒå‡»çª—å£æˆ–å°†æ–‡ä»¶æ‹–æ‹½åˆ°çª—å£ä»¥æ‰“å¼€æ–‡ä»¶"), rect, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 		pDC->SelectObject(pOldFont);
 		pDC->SetTextColor(clrOld);
 		return;
 	}
-	//¸ù¾Ý¹ö¶¯Ìõµ±Ç°Î»ÖÃ¾ö¶¨ÊÓ¿ÚÔ­µã£¬ÒÑ·½±ãÎÄ×ÖÊä³ö
+	//æ ¹æ®æ»šåŠ¨æ¡å½“å‰ä½ç½®å†³å®šè§†å£åŽŸç‚¹ï¼Œå·²æ–¹ä¾¿æ–‡å­—è¾“å‡º
 	pDC->SetViewportOrg(-m_nHSPos * m_cxChar, -m_nVSPos * m_cyChar);
 	CRect rect;
-	pDC->GetClipBox(&rect);//»ñÈ¡ÐèÒªÖØ»æµÄ¾ØÐÎ
-	int nLineStart = max(0, rect.top / m_cyChar - 1);//ÓÉÎÞÐ§¾ØÐÎ¾ö¶¨ÐèÒªÖØ»æµÄ¿ªÊ¼ÐÐ
-	int nLineEnd = min(pDoc->m_uLines, (UINT)rect.bottom / m_cyChar + 1);//½áÊøÐÐ
-																 //È¡µÃ¸ñÊ½»¯ÎÄ±¾£¬²¢Êä³öµ½´°¿Ú
+	pDC->GetClipBox(&rect);
+	int nLineStart = max(0, rect.top / m_cyChar - 1);
+	int nLineEnd = min(pDoc->m_uLines, (UINT)rect.bottom / m_cyChar + 1);
 	CString strLineText;
 	CFont *pOldFont = pDC->SelectObject(&m_fontView);
 	for (int i = nLineStart; i < nLineEnd; ++i) {
@@ -177,7 +179,7 @@ void CHexViewerView::DrawSelText(CHexViewerDoc* pDoc, CDC* pDC)
 }
 
 
-// CHexViewerView ´òÓ¡
+// CHexViewerView åˆ—å°
 
 
 void CHexViewerView::OnFilePrintPreview()
@@ -189,17 +191,18 @@ void CHexViewerView::OnFilePrintPreview()
 
 BOOL CHexViewerView::OnPreparePrinting(CPrintInfo* pInfo)
 {
-	// Ä¬ÈÏ×¼±¸
+	// é è¨­çš„æº–å‚™åˆ—å°ç¨‹å¼ç¢¼
 	return DoPreparePrinting(pInfo);
 }
 
 void CHexViewerView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
 {
+	// TODO: åŠ å…¥åˆ—å°å‰é¡å¤–çš„åˆå§‹è¨­å®š
 	auto pDoc = GetDocument();
 	if (!pDoc)
 		return;
 
-	//´òÓ¡ÐÐ¸ñÊ½
+	//æ‰“å°è¡Œæ ¼å¼
 	CString strLine(TEXT("00000000    00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00    1234567890123456"));
 
 	m_fontPrinter.CreatePointFont(100, TEXT("Courier New"), pDC);
@@ -220,7 +223,7 @@ void CHexViewerView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
 
 void CHexViewerView::OnEndPrinting(CDC* /*pDC*/, CPrintInfo* /*pInfo*/)
 {
-	// TODO:  Ìí¼Ó´òÓ¡ºó½øÐÐµÄÇåÀí¹ý³Ì
+	// TODO: åŠ å…¥åˆ—å°å¾Œçš„æ¸…é™¤ç¨‹å¼ç¢¼
 }
 
 void CHexViewerView::OnPrint(CDC* pDC, CPrintInfo* pInfo)
@@ -277,7 +280,7 @@ void CHexViewerView::OnContextMenu(CWnd* /* pWnd */, CPoint point)
 }
 
 
-// CHexViewerView Õï¶Ï
+// CHexViewerView è¨ºæ–·
 
 #ifdef _DEBUG
 void CHexViewerView::AssertValid() const
@@ -290,7 +293,7 @@ void CHexViewerView::Dump(CDumpContext& dc) const
 	CView::Dump(dc);
 }
 
-CHexViewerDoc* CHexViewerView::GetDocument() const // ·Çµ÷ÊÔ°æ±¾ÊÇÄÚÁªµÄ
+CHexViewerDoc* CHexViewerView::GetDocument() const // å…§åµŒéžåµéŒ¯ç‰ˆæœ¬
 {
 	ASSERT(m_pDocument->IsKindOf(RUNTIME_CLASS(CHexViewerDoc)));
 	return (CHexViewerDoc*)m_pDocument;
@@ -298,7 +301,7 @@ CHexViewerDoc* CHexViewerView::GetDocument() const // ·Çµ÷ÊÔ°æ±¾ÊÇÄÚÁªµÄ
 #endif //_DEBUG
 
 
-// CHexViewerView ÏûÏ¢´¦Àí³ÌÐò
+// CHexViewerView è¨Šæ¯è™•ç†å¸¸å¼
 
 
 void CHexViewerView::OnLButtonDblClk(UINT nFlags, CPoint point)
@@ -474,7 +477,7 @@ void CHexViewerView::OnLButtonDown(UINT nFlags, CPoint point)
 	if (!pDoc)
 		return;
 
-	//ÁÐÓÐÐ§ÐÔÊý×é
+	//åˆ—æœ‰æ•ˆæ€§æ•°ç»„
 	static int col[] = { -1, -1, -1, -1, -1, -1, -1, -1, -1,
 		-1, -1, -1, 0, 0, -1, 1, 1, -1, 2, 2, -1, 3, 3, -1,
 		4, 4, -1, 5, 5, -1, 6, 6, -1, 7, 7, -1, -1, -1, 8, 8,
@@ -488,11 +491,11 @@ void CHexViewerView::OnLButtonDown(UINT nFlags, CPoint point)
 	pdc->DPtoLP(&pt);
 
 	int nLines = pDoc->m_uLines;
-	//È·¶¨µã»÷Î»ÖÃËùÊôÐÐ
+	//ç¡®å®šç‚¹å‡»ä½ç½®æ‰€å±žè¡Œ
 	int nLine = pt.y / m_cyChar;
 	if (nLine > nLines)
 		nLine = -1;
-	//µã»÷Î»ÖÃËùÊôÓÐÐ§ÁÐ
+	//ç‚¹å‡»ä½ç½®æ‰€å±žæœ‰æ•ˆåˆ—
 	m_nColSel = pt.x / m_cxChar;
 	if (m_nColSel > 80)
 		m_nColSel = -1;

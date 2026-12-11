@@ -1,15 +1,15 @@
-
-// HexViewerDoc.cpp : CHexViewerDoc ÀàµÄÊµÏÖ
+ï»¿
+// HexViewerDoc.cpp: CHexViewerDoc é¡åˆ¥çš„å¯¦ä½œ
 //
 
-#include "stdafx.h"
-// SHARED_HANDLERS ¿ÉÒÔÔÚÊµÏÖÔ¤ÀÀ¡¢ËõÂÔÍ¼ºÍËÑË÷É¸Ñ¡Æ÷¾ä±úµÄ
-// ATL ÏîÄ¿ÖĞ½øĞĞ¶¨Òå£¬²¢ÔÊĞíÓë¸ÃÏîÄ¿¹²ÏíÎÄµµ´úÂë¡£
+#include "pch.h"
+#include "framework.h"
+// SHARED_HANDLERS å¯ä»¥å®šç¾©åœ¨å¯¦ä½œé è¦½ã€ç¸®åœ–å’Œæœå°‹ç¯©é¸æ¢ä»¶è™•ç†å¸¸å¼çš„
+// ATL å°ˆæ¡ˆä¸­ï¼Œä¸¦å…è¨±èˆ‡è©²å°ˆæ¡ˆå…±ç”¨æ–‡ä»¶ç¨‹å¼ç¢¼ã€‚
 #ifndef SHARED_HANDLERS
 #include "HexViewer.h"
 #endif
 
-#include "MainFrm.h"
 #include "HexViewerDoc.h"
 
 #include <propkey.h>
@@ -29,14 +29,14 @@ BEGIN_MESSAGE_MAP(CHexViewerDoc, CDocument)
 END_MESSAGE_MAP()
 
 
-// CHexViewerDoc ¹¹Ôì/Îö¹¹
+// CHexViewerDoc å»ºæ§‹/è§£æ§‹
 
-CHexViewerDoc::CHexViewerDoc()
+CHexViewerDoc::CHexViewerDoc() noexcept
 	: m_uLines(0)
 	, m_ullFileLength(0)
 	, m_pFileData(NULL)
 {
-	// TODO:  ÔÚ´ËÌí¼ÓÒ»´ÎĞÔ¹¹Ôì´úÂë
+	// TODO: åœ¨æ­¤åŠ å…¥ä¸€æ¬¡å»ºæ§‹ç¨‹å¼ç¢¼
 
 }
 
@@ -49,8 +49,8 @@ BOOL CHexViewerDoc::OnNewDocument()
 	if (!CDocument::OnNewDocument())
 		return FALSE;
 
-	// TODO:  ÔÚ´ËÌí¼ÓÖØĞÂ³õÊ¼»¯´úÂë
-	// (SDI ÎÄµµ½«ÖØÓÃ¸ÃÎÄµµ)
+	// TODO: åœ¨æ­¤åŠ å…¥é‡æ–°åˆå§‹åŒ–ç¨‹å¼ç¢¼
+	// (SDI æ–‡ä»¶æœƒé‡ç”¨æ­¤æ–‡ä»¶)
 
 	return TRUE;
 }
@@ -58,13 +58,13 @@ BOOL CHexViewerDoc::OnNewDocument()
 
 
 
-// CHexViewerDoc ĞòÁĞ»¯
+// CHexViewerDoc åºåˆ—åŒ–
 
 void CHexViewerDoc::Serialize(CArchive& ar)
 {
 	if (ar.IsStoring())
 	{
-		// TODO:  ÔÚ´ËÌí¼Ó´æ´¢´úÂë
+		// TODO: åœ¨æ­¤åŠ å…¥å„²å­˜ç¨‹å¼ç¢¼
 		CFile *pFile = ar.GetFile();
 		CString strLineText;
 		for (UINT i = 0; i < m_uLines; ++i) {
@@ -75,8 +75,7 @@ void CHexViewerDoc::Serialize(CArchive& ar)
 	}
 	else
 	{
-		// TODO:  ÔÚ´ËÌí¼Ó¼ÓÔØ´úÂë
-		//ÏÈÊ¹ÓÃ½«È«²¿ÄÚÈİ¶ÁÈ¡µ½ÄÚ´æµÄ°ì·¨£¬ÒÔºó¸ü¸ÄÎªÊ¹ÓÃÄÚ´æÓ³ÏñµÄ·½·¨
+		// TODO: åœ¨æ­¤åŠ å…¥è¼‰å…¥ç¨‹å¼ç¢¼
 		CFile *pFile = ar.GetFile();
 		m_ullFileLength = pFile->GetLength();
 		HANDLE hMap = CreateFileMapping(pFile->m_hFile, NULL, PAGE_READONLY, 0, 0, NULL);
@@ -87,16 +86,16 @@ void CHexViewerDoc::Serialize(CArchive& ar)
 			CloseHandle(hMap);
 			return;
 		}
-		m_uLines = (m_ullFileLength + BYTES_ONE_LINE - 1 ) / BYTES_ONE_LINE;
+		m_uLines = (UINT)(m_ullFileLength + BYTES_ONE_LINE - 1 ) / BYTES_ONE_LINE;
 	}
 }
 
 #ifdef SHARED_HANDLERS
 
-// ËõÂÔÍ¼µÄÖ§³Ö
+// ç¸®åœ–çš„æ”¯æ´
 void CHexViewerDoc::OnDrawThumbnail(CDC& dc, LPRECT lprcBounds)
 {
-	// ĞŞ¸Ä´Ë´úÂëÒÔ»æÖÆÎÄµµÊı¾İ
+	// ä¿®æ”¹é€™æ®µç¨‹å¼ç¢¼ä»¥ç¹ªè£½æ–‡ä»¶çš„è³‡æ–™
 	dc.FillSolidRect(lprcBounds, RGB(255, 255, 255));
 
 	CString strText = _T("TODO: implement thumbnail drawing here");
@@ -114,14 +113,14 @@ void CHexViewerDoc::OnDrawThumbnail(CDC& dc, LPRECT lprcBounds)
 	dc.SelectObject(pOldFont);
 }
 
-// ËÑË÷´¦Àí³ÌĞòµÄÖ§³Ö
+// æœå°‹è™•ç†å¸¸å¼çš„æ”¯æ´
 void CHexViewerDoc::InitializeSearchContent()
 {
 	CString strSearchContent;
-	// ´ÓÎÄµµÊı¾İÉèÖÃËÑË÷ÄÚÈİ¡£
-	// ÄÚÈİ²¿·ÖÓ¦ÓÉ¡°;¡±·Ö¸ô
+	// è¨­å®šä¾†è‡ªæ–‡ä»¶è³‡æ–™çš„æœå°‹å…§å®¹ã€‚
+	// å…§å®¹éƒ¨åˆ†æ‡‰è©²ä»¥ ";" éš”é–‹
 
-	// ÀıÈç:     strSearchContent = _T("point;rectangle;circle;ole object;")£»
+	// ç¯„ä¾‹:     strSearchContent = _T("point;rectangle;circle;ole object;");
 	SetSearchContent(strSearchContent);
 }
 
@@ -133,9 +132,9 @@ void CHexViewerDoc::SetSearchContent(const CString& value)
 	}
 	else
 	{
-		CMFCFilterChunkValueImpl *pChunk = NULL;
+		CMFCFilterChunkValueImpl *pChunk = nullptr;
 		ATLTRY(pChunk = new CMFCFilterChunkValueImpl);
-		if (pChunk != NULL)
+		if (pChunk != nullptr)
 		{
 			pChunk->SetTextValue(PKEY_Search_Contents, value, CHUNK_TEXT);
 			SetChunkValue(pChunk);
@@ -145,7 +144,7 @@ void CHexViewerDoc::SetSearchContent(const CString& value)
 
 #endif // SHARED_HANDLERS
 
-// CHexViewerDoc Õï¶Ï
+// CHexViewerDoc è¨ºæ–·
 
 #ifdef _DEBUG
 void CHexViewerDoc::AssertValid() const
@@ -160,12 +159,12 @@ void CHexViewerDoc::Dump(CDumpContext& dc) const
 #endif //_DEBUG
 
 
-// CHexViewerDoc ÃüÁî
+// CHexViewerDoc å‘½ä»¤
 
 
 void CHexViewerDoc::DeleteContents()
 {
-	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
+	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
 	if (m_pFileData) {
 		UnmapViewOfFile(m_pFileData);
 		m_pFileData = nullptr;
@@ -178,7 +177,7 @@ void CHexViewerDoc::DeleteContents()
 }
 
 
-// »ñÈ¡ÌØ¶¨ĞĞµÄÄÚÈİ
+// è·å–ç‰¹å®šè¡Œçš„å†…å®¹
 void CHexViewerDoc::GetLineText(UINT uLine, CString & strText)
 {
 	if (uLine >= m_uLines)
@@ -190,7 +189,7 @@ void CHexViewerDoc::GetLineText(UINT uLine, CString & strText)
 		uIndex = uLine * BYTES_ONE_LINE;
 
 	if ((uIndex + uCount) > m_ullFileLength)
-		uCount = m_ullFileLength - uIndex;
+		uCount = (UINT)m_ullFileLength - uIndex;
 	::CopyMemory(p, m_pFileData + uIndex, uCount);
 
 	CStringA strTemp;
@@ -206,7 +205,7 @@ void CHexViewerDoc::GetLineText(UINT uLine, CString & strText)
 	}
 
 	strTemp += CString(p);
-	//Èç¹û¸ÃĞĞÒªÏÔÊ¾µÄ×Ö·û²»×ã£¬Ôò½«ÏàÓ¦Î»ÖÃµÄ×Ö·û¸ÄÎª¿Õ¸ñ
+	//å¦‚æœè¯¥è¡Œè¦æ˜¾ç¤ºçš„å­—ç¬¦ä¸è¶³ï¼Œåˆ™å°†ç›¸åº”ä½ç½®çš„å­—ç¬¦æ”¹ä¸ºç©ºæ ¼
 	if (uCount < 16) {
 		UINT pos1 = 59;
 		UINT pos2 = 60;
